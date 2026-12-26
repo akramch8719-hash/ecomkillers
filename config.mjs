@@ -4,7 +4,7 @@ export default {
   // false = live. The build stops and lists anything important still missing.
   draft: true,
 
-  brand: 'YOUR BRAND',
+  brand: 'PrepLeb',
   siteUrl: '', // e.g. https://yourstore.com
   email: '',
   phone: '',
@@ -13,11 +13,11 @@ export default {
 
   // WHERE ORDERS GO. Fill in at least one.
   orderEndpoint: '', // Google Sheet web app URL, see google-sheet-orders.gs
-  whatsapp: '', // digits only with country code, e.g. 212600000000
+  whatsapp: '', // digits only with country code, e.g. 96170000000
 
   currency: 'USD',
   locale: 'en-US',
-  deliveryArea: '', // e.g. "all cities in Morocco"
+  deliveryArea: 'all of Lebanon',
   shippingFee: 0, // 0 shows "Free delivery"
   dispatchDays: 1,
   deliveryDays: [1, 3], // earliest and latest, in days after the order

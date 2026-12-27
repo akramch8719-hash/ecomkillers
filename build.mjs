@@ -72,7 +72,7 @@ const o0 = p.offers[0];
 const product = `<section class="wrap pdp"><div class="gallery"><div class="track" tabindex="0" aria-label="Product photos">${slides.map((i, k) => `<div>${img(`product-${i}`, 1000, 1000, `${p.name}, photo ${i}`, !k)}</div>`).join('')}</div>
 <button class="arr prev" aria-label="Previous photo">‹</button><button class="arr next" aria-label="Next photo">›</button>
 <div class="thumbs">${slides.map((i, k) => `<button aria-label="Show photo ${i}"${k ? '' : ' class="on"'}>${img(`product-${i}`, 1000, 1000, '')}</button>`).join('')}</div></div>
-<div class="info"><p class="tag">${ic('scissors')} Easier prep, less mess</p>${rating}<h1>${esc(p.name)}</h1>
+<div class="info"><p class="tag">${ic('scissors')} Your #1 Kitchen Tool for Easier Prep</p>${rating}<h1>${esc(p.name)}</h1>
 <p class="price"><b data-price>${money(o0.price)}</b> <s data-was>${money(p.unitPrice * o0.units)}</s> <span class="pill" data-off>SAVE ${Math.round(100 - o0.price / (p.unitPrice * o0.units) * 100)}%</span></p>
 <p>Cut fresh herbs and garnishes into <b>even pieces</b> in a few quick snips, without a knife or cutting board.</p>
 <ul class="chips"><li>${ic('layers')} 304 Steel</li><li>${ic('scissors')} 5 Cuts at Once</li><li>${ic('box')} 3-Piece Set</li><li>${ic('drop')} Easy to Clean</li></ul>

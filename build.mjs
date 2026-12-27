@@ -84,7 +84,7 @@ const product = `<section class="wrap pdp"><div class="gallery"><div class="trac
 <div class="info"><p class="tag">${ic('scissors')} Your #1 Kitchen Tool for Easier Prep</p>${rating}<h1>${esc(p.name)}</h1>
 <p class="price"><b data-price>${money(o0.price)}</b> <s data-was>${money(p.unitPrice * o0.units)}</s> <span class="pill" data-off>SAVE ${Math.round(100 - o0.price / (p.unitPrice * o0.units) * 100)}%</span></p>
 <p>Cut fresh herbs and garnishes into <b>even pieces</b> in a few quick snips, without a knife or cutting board.</p>
-<ul class="chips"><li>${solid('steel')}304 Steel</li><li>${solid('cut')}5 Cuts at Once</li><li>${solid('set')}3-Piece Set</li><li>${solid('fast')}Faster Prep</li></ul>
+<ul class="chips"><li>${solid('steel')}304 Steel</li><li>${solid('cut')}5 Cuts at Once</li><li>${solid('set')}3-Piece Set</li><li>${solid('fast')}5x Faster Prep</li></ul>
 <fieldset class="offers"><legend>How Many Would You Like?</legend>${p.offers.map((o, i) => `<label>${o.tag ? `<em>${o.tag}</em>` : ''}<input type="radio" name="offer" value="${o.id}"${i ? '' : ' checked'}><span><b>${o.title}</b>${o.save ? `<i class="pill">${o.save}</i>` : ''}<small>${o.note}</small></span><b>${money(o.price)}</b></label>`).join('')}</fieldset>
 <button class="btn full big" data-order>ORDER NOW · PAY ON DELIVERY</button>
 <p class="center"><span class="chip">${ic('shield')} ${G}-day money-back guarantee</span></p>

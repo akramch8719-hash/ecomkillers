@@ -33,6 +33,15 @@ const I = {
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
+// Solid icons for the product feature chips
+const S = {
+  steel: '<circle cx="12" cy="6.5" r="5"/><circle cx="12" cy="6.5" r="2.9" fill="none" stroke="#f6f6f6" stroke-width="1.1"/><circle cx="6.2" cy="16.5" r="5"/><circle cx="6.2" cy="16.5" r="2.9" fill="none" stroke="#f6f6f6" stroke-width="1.1"/><circle cx="17.8" cy="16.5" r="5"/><circle cx="17.8" cy="16.5" r="2.9" fill="none" stroke="#f6f6f6" stroke-width="1.1"/>',
+  cut: '<path d="M7.2 7.6 22 19.6c-3 1.2-5.600.500-7.600-1.400L5.400 9.600zM7.200 16.400l3.300-2.900 2 1.900-5.300 3zM14 10.300 22 4.400c-3-1.200-5.600-.5-7.600 1.400l-2.600 2.500z"/><path fill-rule="evenodd" d="M5 2.500a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zm0 2.200a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zM5 14.500a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zm0 2.200a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/><path d="M0 11.400h1.800v1.300H0zM3 11.400h1.800v1.300H3zM17 11.400h1.800v1.300H17zM20 11.400h1.800v1.300H20z"/>',
+  set: '<path d="M7 3h10a1.500 1.500 0 0 1 1.500 1.500V6h-13V4.500A1.500 1.500 0 0 1 7 3zM5 7.500h14A1.500 1.500 0 0 1 20.500 9v1.500h-17V9A1.500 1.500 0 0 1 5 7.500z"/><path fill-rule="evenodd" d="M2.500 12h19A1.500 1.500 0 0 1 23 13.500V18a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-4.500A1.500 1.500 0 0 1 2.500 12zM9 15v1.600h6V15z"/>',
+  fast: '<path d="M11.500 1h6v2h-1.800v1.600h-2.400V3h-1.800zM19.800 4.400l1.900 1.900-1.200 1.200-1.900-1.900z"/><path fill-rule="evenodd" d="M14.500 5.500a8.500 8.500 0 1 1 0 17 8.500 8.500 0 0 1 0-17zm0 2.700v5.800l-4.100 4.100a5.800 5.800 0 1 0 4.100-9.900z"/><path d="M1 8.500h5v1.500H1zM0 12.300h4.500v1.500H0zM1.500 16.100h3.500v1.500H1.500z"/>',
+};
+const solid = n => `<svg class="solid" viewBox="0 0 24 24" aria-hidden="true">${S[n]}</svg>`;
+
 const rating = c.rating
   ? `<p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>${esc(c.rating)} out of 5</b>${c.customers ? ` | <b>${esc(c.customers)}</b>` : ''}</p>`
   : c.draft ? '<p class="rating"><span class="stars" aria-hidden="true">☆☆☆☆☆</span> <mark>[Your real rating]</mark></p>' : '';
@@ -75,7 +84,7 @@ const product = `<section class="wrap pdp"><div class="gallery"><div class="trac
 <div class="info"><p class="tag">${ic('scissors')} Your #1 Kitchen Tool for Easier Prep</p>${rating}<h1>${esc(p.name)}</h1>
 <p class="price"><b data-price>${money(o0.price)}</b> <s data-was>${money(p.unitPrice * o0.units)}</s> <span class="pill" data-off>SAVE ${Math.round(100 - o0.price / (p.unitPrice * o0.units) * 100)}%</span></p>
 <p>Cut fresh herbs and garnishes into <b>even pieces</b> in a few quick snips, without a knife or cutting board.</p>
-<ul class="chips"><li>${ic('layers')} 304 Steel</li><li>${ic('scissors')} 5 Cuts at Once</li><li>${ic('box')} 3-Piece Set</li><li>${ic('drop')} Easy to Clean</li></ul>
+<ul class="chips"><li>${solid('steel')}304 Steel</li><li>${solid('cut')}5 Cuts at Once</li><li>${solid('set')}3-Piece Set</li><li>${solid('fast')}Faster Prep</li></ul>
 <fieldset class="offers"><legend>How Many Would You Like?</legend>${p.offers.map((o, i) => `<label>${o.tag ? `<em>${o.tag}</em>` : ''}<input type="radio" name="offer" value="${o.id}"${i ? '' : ' checked'}><span><b>${o.title}</b>${o.save ? `<i class="pill">${o.save}</i>` : ''}<small>${o.note}</small></span><b>${money(o.price)}</b></label>`).join('')}</fieldset>
 <button class="btn full big" data-order>ORDER NOW · PAY ON DELIVERY</button>
 <p class="center"><span class="chip">${ic('shield')} ${G}-day money-back guarantee</span></p>

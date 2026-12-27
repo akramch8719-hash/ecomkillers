@@ -15,4 +15,4 @@ Use these exact names. Formats: .webp, .jpg, .jpeg or .png. They appear at the n
 | results | 1000 x 1000 | Product page, "Better prep" section |
 | press-1 to press-4 | 280 x 120 | Logos of media that really featured you |
 
-`feature` and `shortcut` can also be silent videos: add `feature.mp4` or `shortcut.mp4` (square, a few seconds). The image with the same name is shown while the video loads.
+`feature`, `shortcut` and the `product-` gallery slots can also be silent videos: add an .mp4 with the same name (square, a few seconds). Keep an image with that name too: it shows while the video loads.

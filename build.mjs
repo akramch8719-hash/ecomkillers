@@ -22,9 +22,9 @@ const img = (n, w, h, alt, eager) => {
   return `<div class="slot" style="aspect-ratio:${w}/${h}" role="img" aria-label="Empty image: ${n}"><span><b>${n}</b>${w} × ${h}</span></div>`;
 };
 // Uses <name>.mp4 as a silent loop when it exists, with the image as its first frame
-const media = (n, w, h, alt) => files.includes(`${n}.mp4`)
+const media = (n, w, h, alt, eager) => files.includes(`${n}.mp4`)
   ? `<video src="/images/${n}.mp4"${find(n) ? ` poster="${find(n)}"` : ''} width="${w}" height="${h}" aria-label="${esc(alt)}" autoplay muted loop playsinline preload="metadata"></video>`
-  : img(n, w, h, alt);
+  : img(n, w, h, alt, eager);
 const logo = (white) => { const f = find(white ? 'logo-white' : 'logo'); return f ? `<img src="${f}" width="1024" height="328" alt="${esc(c.brand)}">` : `<span class="wordmark">${esc(c.brand)}</span>`; };
 const I = {
   cart: '<path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/>', menu: '<path d="M3 6h18M3 12h18M3 18h18"/>', x: '<path d="m5 5 14 14M19 5 5 19"/>',
@@ -82,9 +82,9 @@ ${guarantee}${faq}
 const slides = [1, 2, 3, 4, 5, 6].filter(i => c.draft || find(`product-${i}`));
 const reviews = c.reviews.length ? c.reviews.slice(0, 3) : c.draft ? [1, 2, 3].map(() => ({ title: '[Review title]', text: '[Paste a real customer review here]', name: '[Customer name]' })) : [];
 const o0 = p.offers[0];
-const product = `<section class="wrap pdp"><div class="gallery"><div class="track" tabindex="0" aria-label="Product photos">${slides.map((i, k) => `<div>${img(`product-${i}`, 1000, 1000, `${p.name}, photo ${i}`, !k)}</div>`).join('')}</div>
+const product = `<section class="wrap pdp"><div class="gallery"><div class="track" tabindex="0" aria-label="Product photos">${slides.map((i, k) => `<div>${media(`product-${i}`, 1000, 1000, `${p.name}, photo ${i}`, !k)}</div>`).join('')}</div>
 <button class="arr prev" aria-label="Previous photo">‹</button><button class="arr next" aria-label="Next photo">›</button>
-<div class="thumbs">${slides.map((i, k) => `<button aria-label="Show photo ${i}"${k ? '' : ' class="on"'}>${img(`product-${i}`, 1000, 1000, '')}</button>`).join('')}</div></div>
+<div class="thumbs">${slides.map((i, k) => `<button aria-label="Show ${files.includes(`product-${i}.mp4`) ? 'video' : 'photo'} ${i}"${k ? '' : ' class="on"'}>${img(`product-${i}`, 1000, 1000, '')}${files.includes(`product-${i}.mp4`) ? '<i class="play"></i>' : ''}</button>`).join('')}</div></div>
 <div class="info"><p class="tag">${ic('scissors')} Your #1 Kitchen Tool for Easier Prep</p>${rating}<h1>${esc(p.name)}</h1>
 <p class="price"><b data-price>${money(o0.price)}</b> <s data-was>${money(p.unitPrice * o0.units)}</s> <span class="pill" data-off>SAVE ${Math.round(100 - o0.price / (p.unitPrice * o0.units) * 100)}%</span></p>
 <p>Cut fresh herbs and garnishes into <b>even pieces</b> in a few quick snips, without a knife or cutting board.</p>

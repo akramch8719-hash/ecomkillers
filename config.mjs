@@ -31,8 +31,8 @@ export default {
     name: '5-Blade Kitchen Scissors',
     unitPrice: 39.99,
     offers: [
-      { id: 'b1g1', title: 'Buy 1 Get 1 Free', note: 'One for you, one to share', units: 2, price: 39.99 },
-      { id: 'b2g2', title: 'Buy 2 Get 2 Free', note: 'Stock up the whole family', units: 4, price: 71.98, save: '10% OFF', tag: 'BEST VALUE' },
+      { id: 'b1g1', title: 'Buy 1 Get 1 Free', note: 'A pair to use or share', units: 2, price: 39.99 },
+      { id: 'b2g2', title: 'Buy 2 Get 2 Free', note: 'The best deal for families', units: 4, price: 71.98, save: '10% OFF', tag: 'BEST VALUE' },
     ],
   },
 

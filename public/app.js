@@ -1,6 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = JSON.parse($('#cfg').textContent);
-const money = n => new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.currency }).format(n);
+const money = n => new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.currency }).format(n) + (cfg.currency === 'USD' ? ' USD' : '');
 
 // Menu
 const menu = $('.menu');
@@ -25,7 +25,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) $$('video').forEach(
 
 // Delivery dates
 $$('[data-day]').forEach(e => {
-  const f = n => { const d = new Date(); d.setDate(d.getDate() + +n); return d.toLocaleDateString(cfg.locale, { month: 'short', day: 'numeric' }); };
+  const f = n => { const d = new Date(); d.setDate(d.getDate() + +n); const k = d.getDate(), th = k > 3 && k < 21 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] || 'th'; return d.toLocaleDateString(cfg.locale, { month: 'short', day: 'numeric' }) + th; };
   e.textContent = [...new Set(e.dataset.day.split('-').map(f))].join(' - ');
 });
 
@@ -51,7 +51,7 @@ const pick = id => {
   if (radio) radio.checked = true;
   $$('[data-price]').forEach(e => { e.textContent = money(o.price); });
   $$('[data-was]').forEach(e => { e.textContent = money(o.was); });
-  $$('[data-off]').forEach(e => { e.textContent = `SAVE ${Math.round(100 - o.price / o.was * 100)}%`; });
+  $$('[data-off]').forEach(e => { e.lastElementChild.textContent = `SALE ${Math.round(100 - o.price / o.was * 100)}% OFF`; });
   $('[data-total]').textContent = money(o.price + cfg.fee);
 };
 form.offer.onchange = () => pick(form.offer.value);

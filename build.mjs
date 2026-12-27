@@ -4,7 +4,7 @@ import c from './config.mjs';
 
 const p = c.product, G = c.guaranteeDays;
 const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
-const money = n => new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.currency }).format(n);
+const money = n => new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.currency }).format(n) + (c.currency === 'USD' ? ' USD' : '');
 const need = (v, label) => v ? esc(v) : `<mark>[Add your ${label}]</mark>`;
 const files = fs.readdirSync('public/images');
 const find = n => { const f = files.find(f => /\.(webp|jpe?g|png)$/i.test(f) && f.replace(/\.\w+$/, '') === n); return f && `/images/${f}`; };
@@ -29,6 +29,7 @@ const media = (n, w, h, alt, eager) => files.includes(`${n}.mp4`)
 const logo = (white) => { const f = find(white ? 'logo-white' : 'logo'); return f ? `<img src="${f}" width="1024" height="328" alt="${esc(c.brand)}">` : `<span class="wordmark">${esc(c.brand)}</span>`; };
 const I = {
   cart: '<path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/>', menu: '<path d="M3 6h18M3 12h18M3 18h18"/>', x: '<path d="m5 5 14 14M19 5 5 19"/>',
+  trolley: '<path d="M2 4h3l3.500 10h9l3-6M10 5h6M13 2v6"/><circle cx="9.500" cy="19" r="1.400"/><circle cx="16.500" cy="19" r="1.400"/>', plus: '<path d="M12 6v12M6 12h12"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', tick: '<path d="m5 12 5 5 9-10"/>',
   truck: '<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
   box: '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>', cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>',
@@ -40,6 +41,12 @@ const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}<
 
 // Solid icons for the product feature chips
 const S = {
+  snips: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6.500" cy="19" r="2.800"/><circle cx="17.500" cy="19" r="2.800"/><path d="M8 16.500 15.500 2M16 16.500 8.500 2"/></g>',
+  label: '<path fill-rule="evenodd" d="M3 3h9.500L22 12.500 12.500 22 3 12.500zM7.500 5.700a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z"/>',
+  medal: '<path fill-rule="evenodd" d="M12 1.500a7.500 7.500 0 0 1 5 13.100V23l-5-2.500L7 23v-8.400a7.500 7.500 0 0 1 5-13.100zm0 2.200a5.300 5.300 0 1 0 0 10.600 5.300 5.300 0 0 0 0-10.600z"/><path d="m12 5.500 1.100 2.200 2.400.4-1.700 1.700.4 2.400-2.200-1.100-2.200 1.100.4-2.400-1.700-1.700 2.400-.4z"/>',
+  blades: ['4', '12', '20'].map(x => `<g transform="translate(${x})"><path fill-rule="evenodd" d="M0 0c1.500 3 2.200 6 1.800 9.300a2.400 2.400 0 0 1 0 5.400C2.200 18 1.500 21 0 24c-1.500-3-2.200-6-1.800-9.300a2.400 2.400 0 0 1 0-5.400C-2.200 6-1.500 3 0 0zm0 10.900a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200z"/></g>`).join(''),
+  grip: '<path d="M12.500 0H20c-.3 3-1.600 5-4.400 6h-3.100zM12.500 24H20c-.3-3-1.600-5-4.400-6h-3.100zM3 7h2.200v10H3zM6.500 8 9 7h8.200a1.400 1.400 0 0 1 0 2.700h.900a1.400 1.400 0 0 1 0 2.700h-.500a1.400 1.400 0 0 1 0 2.600h-.900a1.300 1.300 0 0 1 0 2.500H9.500l-3-1.500z"/>',
+  sheets: '<g fill="none" stroke="#246025" stroke-width="2.700" stroke-linecap="round"><path d="M1.500 5h14M1.500 9.700h11M1.500 14.400h14M1.500 19.100h12"/></g><circle cx="20.500" cy="6" r="3"/><path d="M15.500 11.500 23.500 9v2.700l-8 2.600z"/><circle cx="20.300" cy="18" r="3.300"/><circle cx="20.500" cy="6" r="1.100" fill="#fcfcfc"/><circle cx="20.300" cy="18" r="1.200" fill="#fcfcfc"/>',
   uniform: '<path fill-rule="evenodd" d="M1 0h22a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-5.200L16.300 10.900 18 8.300C18.700 6.500 17.900 5 16.300 5L12 11.400 7.700 5C6.100 5 5.300 6.500 6 8.300L7.700 10.900 6.200 13H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zM11.400 0v2.200h1.200V0zM11.400 3.800v2.400h1.200V3.800z"/><g fill="none" stroke="#246025" stroke-width="1.900" stroke-linecap="round"><path d="M9.300 13.200 14 19.200M14.700 13.200 10 19.200"/><circle cx="7.900" cy="20.900" r="2"/><circle cx="16.100" cy="20.900" r="2"/></g>',
   chop: '<path d="M2.500 1h19A2.500 2.500 0 0 1 24 3.500V17a2.500 2.500 0 0 1-2.500 2.500H2.500A2.500 2.500 0 0 1 0 17V3.500A2.500 2.500 0 0 1 2.500 1z"/><g fill="none" stroke="#fcfcfc" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M3.600 5.500v8"/><circle cx="8.600" cy="7" r="2.100"/><circle cx="8.600" cy="12.300" r="2.500"/></g><path fill="#fcfcfc" d="M20.900 2.900v13.300h-1.200v3.300h-3.900v-3.900c-1.200-5.200.400-10.600 5.100-12.700z"/><path d="M19.700 4.900v10h-2.900c-.8-3.900.2-7.900 2.900-10z"/><path d="M17 16.200h2.700v6.300a1.350 1.350 0 0 1-2.700 0z"/>',
   bowls: '<path d="M1 5.700h12.600a6.300 6.300 0 0 1-3.100 5.200H4.100A6.300 6.300 0 0 1 1 5.700zM2.300 4.800c0-1.300 1.100-2 2.100-1.800C4.900 1.700 6.300 1 7.500 1.300c1.300-.2 2.400.6 2.700 1.700 1.200-.1 2 .7 2.100 1.800z"/><path d="M10.900 11.900H24a6.500 6.500 0 0 1-3.200 5.500h-6.700a6.500 6.500 0 0 1-3.200-5.500zM12.100 11c.4-2.700 2.700-4.500 5.300-4.500S22.300 8.300 22.800 11z"/><path d="M1.200 17.600h13a6.400 6.400 0 0 1-3.200 5.400H4.400a6.400 6.400 0 0 1-3.200-5.400zM2.600 16.700l2.500-2.600 1.900 1.300 2.300-2.200 3.500 3.500z"/><g fill="none" stroke="#246025" stroke-width="1" stroke-linecap="round"><path d="M.700.700 3 3M23.300 4.600 21.500 6.900"/></g><g fill="#fcfcfc"><circle cx="15.300" cy="9.400" r=".6"/><circle cx="17.500" cy="8.200" r=".6"/><circle cx="19.700" cy="9.400" r=".6"/><circle cx="5.600" cy="3.700" r=".5"/><circle cx="8.700" cy="3.200" r=".5"/></g><path fill="none" stroke="#fcfcfc" stroke-width=".9" stroke-linecap="round" d="M3.200 7.300c.4 1 .9 1.700 1.700 2.200M13.200 13.600c.4 1 1 1.700 1.800 2.200M3.500 19.300c.4 1 1 1.700 1.800 2.200"/>',
@@ -56,13 +63,13 @@ const rating = c.rating
 
 const faqs = [
   ['Do the scissors come with accessories?', 'Yes. Every pair comes with a blade cover for safe storage and a cleaning comb for the gaps between the blades.'],
-  ['How does cash on delivery work?', 'Fill in the short order form. We confirm the details with you, ship your parcel, and you pay in cash when it reaches your door. No card is needed.'],
   ['Will they fit in my drawer?', 'Yes. At about 7.6 in (19.3 cm) long, they sit in a normal utensil drawer.'],
   ['Are they comfortable to use?', 'They weigh about 0.30 lb (143 g), and the soft, rounded handles sit easily in the hand.'],
   ['How do I clean them?', 'Slide the comb through the blades to push out leftovers, rinse, then dry well before you put the cover back on.'],
+  ['How does cash on delivery work?', 'Fill in the short order form. We confirm the details with you, ship your parcel, and you pay in cash when it reaches your door. No card is needed.'],
 ];
 const faqList = (list, q) => list.map(([a, b]) => `<details><summary>${q ? '<i class="q" aria-hidden="true">?</i>' : ''}<span>${a}</span></summary><p>${b}</p></details>`).join('');
-const faq = `<section class="faq narrow"><h2>Questions? Here are the answers.</h2>${faqList(faqs, true)}</section>`;
+const faq = `<section class="faq narrow"><h2>You've got questions? We've got the answers.</h2>${faqList(faqs, true)}</section>`;
 const guarantee = `<section class="band guarantee"><h2>Our Satisfaction Guarantee</h2><p>Every order is covered for ${G} days. If you are not happy with yours, contact our team and we will replace it or refund you.</p></section>`;
 const pressFiles = [1, 2, 3, 4].filter(i => find(`press-${i}`));
 const strip = `<section class="strip" aria-label="Why choose us"><ul>${c.strip.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
@@ -90,28 +97,28 @@ const o0 = p.offers[0];
 const product = `<section class="wrap pdp"><div class="gallery"><div class="track" tabindex="0" aria-label="Product photos">${slides.map((i, k) => `<div>${media(`product-${i}`, 1000, 1000, `${p.name}, photo ${i}`, !k)}</div>`).join('')}</div>
 <button class="arr prev" aria-label="Previous photo">‹</button><button class="arr next" aria-label="Next photo">›</button>
 <div class="thumbs">${slides.map((i, k) => `<button aria-label="Show ${files.includes(`product-${i}.mp4`) ? 'video' : 'photo'} ${i}"${k ? '' : ' class="on"'}>${img(`product-${i}`, 1000, 1000, '')}${files.includes(`product-${i}.mp4`) ? '<i class="play"></i>' : ''}</button>`).join('')}</div></div>
-<div class="info"><p class="tag">${ic('scissors')} Your #1 Kitchen Tool for Easier Prep</p>${rating}<h1>${esc(p.name)}</h1>
-<p class="price"><b data-price>${money(o0.price)}</b> <s data-was>${money(p.unitPrice * o0.units)}</s> <span class="pill" data-off>SAVE ${Math.round(100 - o0.price / (p.unitPrice * o0.units) * 100)}%</span></p>
-<p>Cut fresh herbs and garnishes into <b>even pieces</b> in a few quick snips, without a knife or cutting board.</p>
+<div class="info"><p class="tag">${solid('snips')} #1 Kitchen Tool for Easier Prep</p>${rating}<h1>${esc(p.name)}</h1>
+<p class="price"><b data-price>${money(o0.price)}</b> <s data-was>${money(p.unitPrice * o0.units)}</s> <span class="pill sale" data-off>${solid('label')}<span>SALE ${Math.round(100 - o0.price / (p.unitPrice * o0.units) * 100)}% OFF</span></span></p>
+<p>Cut fresh herbs and garnishes into <b>evenly sized pieces</b> with a few quick snips. No knife or cutting board needed.</p>
 <ul class="chips"><li>${solid('steel')}304 Steel</li><li>${solid('cut')}5 Cuts at Once</li><li>${solid('set')}3-Piece Set</li><li>${solid('fast')}5x Faster Prep</li></ul>
 <fieldset class="offers"><legend>How Many Would You Like?</legend>${p.offers.map((o, i) => `<label>${o.tag ? `<em>${o.tag}</em>` : ''}<input type="radio" name="offer" value="${o.id}"${i ? '' : ' checked'}><span><b>${o.title}</b>${o.save ? `<i class="pill">${o.save}</i>` : ''}<small>${o.note}</small></span><b>${money(o.price)}</b></label>`).join('')}</fieldset>
-<button class="btn full big" data-order>ORDER NOW · PAY ON DELIVERY</button>
-<p class="center"><span class="chip">${ic('shield')} ${G}-day money-back guarantee</span></p>
-<ol class="steps"><li>${ic('cart')}<b data-day="0"></b>Ordered</li><li>${ic('truck')}<b data-day="0-${c.dispatchDays}"></b>Order Ready</li><li>${ic('gift')}<b data-day="${c.deliveryDays.join('-')}"></b>Delivered</li></ol>
+<button class="btn full big" data-order>ORDER NOW</button>
+<p class="center"><span class="chip">${solid('medal')}${G}-day money-back guarantee</span></p>
+<ol class="steps"><li>${ic('trolley')}<b data-day="0"></b>Ordered</li><li>${ic('truck')}<b data-day="0-${c.dispatchDays}"></b>Order Ready</li><li>${ic('gift')}<b data-day="${c.deliveryDays.join('-')}"></b>Delivered</li></ol>
 <p class="cod">${ic('cash')} <span><b>Cash on Delivery only.</b> ${c.shippingFee ? `Delivery ${money(c.shippingFee)}.` : 'Free delivery.'} You pay when it arrives.</span></p>
-<div class="faq mini">${faqList(faqs.slice(0, 2))}</div></div></section>
+<div class="faq mini">${faqList([faqs[0], faqs[2]])}</div></div></section>
 ${press}
 <section class="wrap smart"><h2>Smarter Design, <span class="hl">Easier Cooking</span></h2><p class="sub">Neat, even cuts and an easy grip in <b class="green">one compact tool</b>.</p><div class="three">
-<div>${[['scissors', '5-Blade Precision', 'Five even cuts with every snip, so you are not slicing one piece at a time.'], ['hand', 'Comfortable Handles', 'Rounded grips keep you in control from the first snip to the last.']].map(point).join('')}</div>
+<div>${[['blades', '5-Blade Precision', 'Five even cuts with every snip, so you are not slicing one piece at a time.'], ['grip', 'Ergonomic Handles', 'Rounded grips keep you in control from the first snip to the last.']].map(mark).join('')}</div>
 <div>${media('feature', 1000, 1000, 'Scissors cutting fresh herbs')}</div>
-<div>${[['box', '3 Pieces Included', 'Scissors, cleaning comb and blade cover: all you need to cut, clean and store.'], ['layers', 'Stainless Steel', 'Sturdy blades made for clean cuts in everyday cooking.']].map(point).join('')}</div></div></section>
+<div>${[['set', '3 Pieces Included', 'Scissors, cleaning comb and blade cover: all you need to cut, clean and store.'], ['sheets', 'Stainless Steel', 'Sturdy blades made for clean cuts in everyday cooking.']].map(mark).join('')}</div></div></section>
 <section class="wrap split"><div><h2>Give Your Daily Cooking <span class="green">a Shortcut</span></h2><p>Fresh meals are worth it, but all that chopping gets old fast. Our <b>5-blade scissors</b> take over the repetitive cutting, so everyday prep is quicker, simpler and tidier.</p>
 ${[['uniform', 'Uniform Cutting', 'Herbs and garnishes come out the same size, with no careful knife work needed.'], ['chop', 'No Cutting Board', 'Snip herbs right over the pan or plate, with fewer tools to wash up afterwards.'], ['bowls', 'Multiple Ingredients', 'From a fresh salad to the finishing garnish, one tool handles the ingredients you use every day.']].map(mark).join('')}</div><div>${media('shortcut', 1000, 1000, 'Cooking with the 5-blade scissors')}</div></section>
-${reviews.length ? `<section class="wrap reviews"><h2>What Our Customers Say</h2><div class="row">${reviews.map((r, i) => `<article>${c.draft || find(`review-${i + 1}`) ? img(`review-${i + 1}`, 800, 800, `Photo from ${r.name}`) : ''}<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><p class="small"><b>${esc(r.name)}</b></p></article>`).join('')}</div></section>` : ''}
+${reviews.length ? `<section class="wrap reviews"><h2>Don't Just Take Our Word For It</h2><div class="row">${reviews.map((r, i) => `<article>${c.draft || find(`review-${i + 1}`) ? img(`review-${i + 1}`, 800, 800, `Photo from ${r.name}`) : ''}<i class="quote" aria-hidden="true">”</i><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><p class="by"><b>${esc(r.name)}</b></p></article>`).join('')}</div></section>` : ''}
 <section class="wrap split results"><div>${img('results', 1000, 1000, 'Freshly cut herbs')}</div><div><h2>A Better <span class="green">Cooking Experience</span></h2><p>See how a smarter tool makes kitchen prep easier, one snip at a time:</p>
 <dl><dt>5</dt><dd>blades side by side, for <b>evenly sized cuts</b> every time.</dd><dt>1</dt><dd>snip does the work of five, so prep feels <b>so much quicker</b>.</dd><dt>0</dt><dd>cutting boards needed: <b>less mess and fewer things to wash</b>.</dd></dl></div></section>
-<section class="wrap compare"><div><h2>A Smarter Way <span class="green">to Chop</span></h2><p>How they compare with ordinary single-blade scissors.</p></div>
-<table><thead><tr><td></td><th scope="col">${logo(true)}</th><th scope="col">Ordinary</th></tr></thead><tbody>${['5 Cuts in 1 Snip', 'Even Blade Spacing', 'Less Repetitive Chopping', 'Cleaning Comb Included', 'Blade Cover Included'].map(t => `<tr><th scope="row">${t}</th><td>${ic('tick')}<span class="sr">Yes</span></td><td>${ic('x')}<span class="sr">No</span></td></tr>`).join('')}</tbody></table></section>
+<section class="wrap compare"><div><h2><span class="green">A Smarter Way</span> to Chop</h2><p>How they compare with ordinary single-blade scissors.</p></div>
+<table><thead><tr><td></td><th scope="col">${logo(true)}</th><th scope="col">Ordinary</th></tr></thead><tbody>${['5 Cuts in 1 Snip', 'Uniform Blade Cutting', 'Less Repetitive Chopping', 'Dedicated Cleaning Comb', 'Protective Blade Cover'].map(t => `<tr><th scope="row">${t}</th><td>${ic('tick')}<span class="sr">Yes</span></td><td>${ic('x')}<span class="sr">No</span></td></tr>`).join('')}</tbody></table></section>
 ${guarantee}${faq}
 <div class="sticky" hidden><div class="mini-img">${img('product-1', 1000, 1000, '')}</div><b>${esc(p.name)}</b><button class="btn" data-order><span data-price>${money(o0.price)}</span> · ORDER NOW</button></div>`;
 

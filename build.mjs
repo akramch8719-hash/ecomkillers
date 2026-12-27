@@ -119,7 +119,7 @@ const page = (path, title, desc, body) => {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | ${esc(c.brand)}</title><meta name="description" content="${esc(desc)}">${c.draft ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${c.siteUrl + path}">`}
 <link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">${ld ? `<script type="application/ld+json">${json(ld)}</script>` : ''}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bar"><span data-offer-bar>Buy 1 Get 1 Free · Cash on Delivery</span><span data-timer hidden><b>SALE ENDS</b> IN <i data-h></i>:<i data-m></i>:<i data-s></i></span></div>
+<div class="bar"><span data-offer-bar>Buy 1 Get 1 Free · Cash on Delivery</span><span data-timer hidden><b>SALE ENDS</b> IN <span class="clock"><i><b data-d></b>Days</i><i><b data-h></b>Hrs</i><i><b data-m></b>Mins</i><i><b data-s></b>Secs</i></span></span></div>
 <header><div class="wrap"><button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">${ic('menu')}</button><a class="logo" href="/">${logo()}</a>
 <nav id="nav">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav><button class="bag" data-order aria-label="Order now">${ic('cart')}</button></div></header>
 <main id="main">${body}</main>

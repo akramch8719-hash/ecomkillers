@@ -24,7 +24,8 @@ export default {
   guaranteeDays: 90,
 
   // Real end date only, e.g. '2027-01-15T23:59:00Z'. Empty = no countdown.
-  saleEndsAt: '',
+  // When it passes, the timer disappears: update the prices below then.
+  saleEndsAt: '2026-12-31T23:59:59+02:00',
 
   product: {
     name: '5-Blade Kitchen Scissors',

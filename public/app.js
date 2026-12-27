@@ -13,7 +13,8 @@ if (end > Date.now()) {
   const tick = () => {
     const s = Math.floor((end - Date.now()) / 1000);
     if (s < 0) { clearInterval(t); return show(false); }
-    [['h', s / 3600], ['m', s / 60 % 60], ['s', s % 60]].forEach(([k, v]) => { $(`[data-${k}]`).textContent = String(Math.floor(v)).padStart(2, '0'); });
+    $('[data-d]').parentElement.hidden = s < 86400;
+    [['d', s / 86400], ['h', s / 3600 % 24], ['m', s / 60 % 60], ['s', s % 60]].forEach(([k, v]) => { $(`[data-${k}]`).textContent = String(Math.floor(v)).padStart(2, '0'); });
     show(true);
   };
   const t = setInterval(tick, 1000); tick();

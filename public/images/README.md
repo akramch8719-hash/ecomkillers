@@ -14,3 +14,5 @@ Use these exact names. Formats: .webp, .jpg, .jpeg or .png. They appear at the n
 | review-1 to review-3 | 800 x 800 | Real customer photos |
 | results | 1000 x 1000 | Product page, "Better prep" section |
 | press-1 to press-4 | 280 x 120 | Logos of media that really featured you |
+
+`feature` and `shortcut` can also be silent videos: add `feature.mp4` or `shortcut.mp4` (square, a few seconds). The image with the same name is shown while the video loads.

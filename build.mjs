@@ -12,7 +12,7 @@ if (!c.draft) {
   const miss = ['siteUrl', 'email', 'phone', 'address', 'deliveryArea'].filter(k => !c[k]);
   if (c.brand === 'YOUR BRAND') miss.push('brand');
   if (!c.orderEndpoint && !c.whatsapp) miss.push('orderEndpoint or whatsapp (orders have nowhere to go)');
-  for (const i of ['hero-desktop', 'hero-mobile', 'product-1', 'feature', 'shortcut', 'results']) if (!find(i)) miss.push(`image ${i}`);
+  for (const i of ['hero-desktop', 'hero-mobile', 'product-1', 'feature', 'shortcut', 'results']) if (!find(i) && !files.includes(`${i}.mp4`)) miss.push(`image ${i}`);
   if (miss.length) { console.error('Not ready to go live. Still missing:\n- ' + miss.join('\n- ')); process.exit(1); }
 }
 
@@ -21,6 +21,10 @@ const img = (n, w, h, alt, eager) => {
   if (f) return `<img src="${f}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
   return `<div class="slot" style="aspect-ratio:${w}/${h}" role="img" aria-label="Empty image: ${n}"><span><b>${n}</b>${w} × ${h}</span></div>`;
 };
+// Uses <name>.mp4 as a silent loop when it exists, with the image as its first frame
+const media = (n, w, h, alt) => files.includes(`${n}.mp4`)
+  ? `<video src="/images/${n}.mp4"${find(n) ? ` poster="${find(n)}"` : ''} width="${w}" height="${h}" aria-label="${esc(alt)}" autoplay muted loop playsinline preload="metadata"></video>`
+  : img(n, w, h, alt);
 const logo = (white) => { const f = find(white ? 'logo-white' : 'logo'); return f ? `<img src="${f}" width="1024" height="328" alt="${esc(c.brand)}">` : `<span class="wordmark">${esc(c.brand)}</span>`; };
 const I = {
   cart: '<path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/>', menu: '<path d="M3 6h18M3 12h18M3 18h18"/>', x: '<path d="m5 5 14 14M19 5 5 19"/>',
@@ -94,10 +98,10 @@ const product = `<section class="wrap pdp"><div class="gallery"><div class="trac
 ${press}
 <section class="wrap smart"><h2>Smarter Design, <span class="hl">Easier Cooking</span></h2><p class="sub">Neat, even cuts and an easy grip in <b class="green">one compact tool</b>.</p><div class="three">
 <div>${[['scissors', '5-Blade Precision', 'Five even cuts with every snip, so you are not slicing one piece at a time.'], ['hand', 'Comfortable Handles', 'Rounded grips keep you in control from the first snip to the last.']].map(point).join('')}</div>
-<div>${img('feature', 1000, 1000, 'Scissors cutting fresh herbs')}</div>
+<div>${media('feature', 1000, 1000, 'Scissors cutting fresh herbs')}</div>
 <div>${[['box', '3 Pieces Included', 'Scissors, cleaning comb and blade cover: all you need to cut, clean and store.'], ['layers', 'Stainless Steel', 'Sturdy blades made for clean cuts in everyday cooking.']].map(point).join('')}</div></div></section>
 <section class="wrap split"><div><h2>Give Everyday Cooking <span class="green">a Shortcut</span></h2><p>Fresh food tastes better, but the chopping gets old fast. These <b>5-blade scissors</b> take care of the repetitive part, with less to clean up after.</p>
-${[['scissors', 'Even Cutting', 'Herbs and garnishes come out the same size without careful knife work.'], ['board', 'No Cutting Board', 'Snip right over the pan or plate and skip the extra washing up.'], ['leaf', 'Many Ingredients', 'Chives, parsley, spring onions, salad leaves: one tool covers them all.']].map(point).join('')}</div><div>${img('shortcut', 1000, 1000, 'Cooking with the 5-blade scissors')}</div></section>
+${[['scissors', 'Even Cutting', 'Herbs and garnishes come out the same size without careful knife work.'], ['board', 'No Cutting Board', 'Snip right over the pan or plate and skip the extra washing up.'], ['leaf', 'Many Ingredients', 'Chives, parsley, spring onions, salad leaves: one tool covers them all.']].map(point).join('')}</div><div>${media('shortcut', 1000, 1000, 'Cooking with the 5-blade scissors')}</div></section>
 ${reviews.length ? `<section class="wrap reviews"><h2>What Our Customers Say</h2><div class="row">${reviews.map((r, i) => `<article>${c.draft || find(`review-${i + 1}`) ? img(`review-${i + 1}`, 800, 800, `Photo from ${r.name}`) : ''}<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><p class="small"><b>${esc(r.name)}</b></p></article>`).join('')}</div></section>` : ''}
 <section class="wrap split results"><div>${img('results', 1000, 1000, 'Freshly cut herbs')}</div><div><h2>Better Prep, <span class="green">by the Numbers</span></h2><p>What you get every time you pick them up:</p>
 <dl><dt>5</dt><dd>even cuts with <b>every single snip</b>.</dd><dt>3</dt><dd>pieces in each set: <b>scissors, comb and cover</b>.</dd><dt>0</dt><dd>cutting boards needed to <b>garnish a dish</b>.</dd></dl></div></section>

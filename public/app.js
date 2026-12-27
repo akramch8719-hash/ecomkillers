@@ -20,6 +20,9 @@ if (end > Date.now()) {
   const t = setInterval(tick, 1000); tick();
 }
 
+// Respect the visitor's reduced-motion setting
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) $$('video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
+
 // Delivery dates
 $$('[data-day]').forEach(e => {
   const f = n => { const d = new Date(); d.setDate(d.getDate() + +n); return d.toLocaleDateString(cfg.locale, { month: 'short', day: 'numeric' }); };

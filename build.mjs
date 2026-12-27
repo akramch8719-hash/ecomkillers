@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import c from './config.mjs';
 
 const p = c.product, G = c.guaranteeDays;
@@ -154,7 +155,11 @@ const page = (path, title, desc, body) => {
 
 fs.rmSync('dist', { recursive: true, force: true });
 fs.cpSync('public', 'dist', { recursive: true, filter: f => !f.endsWith('README.md') });
-const out = (f, ...a) => fs.writeFileSync(`dist/${f}.html`, page(...a));
+// Add a content hash to asset links, so browsers never show an old copy of a changed file
+const hashes = {};
+const hash = f => hashes[f] ??= crypto.createHash('md5').update(fs.readFileSync(`public${f}`)).digest('hex').slice(0, 8);
+const bust = h => h.replace(/(["(\s])(\/(?:images\/[\w-]+\.\w+|style\.css|app\.js))(?=["\s)])/g, (m, q, f) => fs.existsSync(`public${f}`) ? `${q}${f}?v=${hash(f)}` : m);
+const out = (f, ...a) => fs.writeFileSync(`dist/${f}.html`, bust(page(...a)));
 out('index', '/', 'Kitchen scissors, cash on delivery', `${p.name}: ${o0.title}, pay cash on delivery.`, home);
 out('product', '/product', p.name, `${p.name} with cleaning comb and blade cover. ${o0.title}, pay cash on delivery, ${G}-day guarantee.`, product);
 for (const [k, [t, b]] of Object.entries(text)) out(k, `/${k}`, t, `${t} for ${c.brand}.`, `<section class="narrow page"><h1>${t}</h1>${b}</section>`);

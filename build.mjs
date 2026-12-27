@@ -48,7 +48,9 @@ const faqList = (list, q) => list.map(([a, b]) => `<details><summary>${q ? '<i c
 const faq = `<section class="faq narrow"><h2>Questions? Here are the answers.</h2>${faqList(faqs, true)}</section>`;
 const guarantee = `<section class="band guarantee"><h2>Our Satisfaction Guarantee</h2><p>Every order is covered for ${G} days. If you are not happy with yours, contact our team and we will replace it or refund you.</p></section>`;
 const pressFiles = [1, 2, 3, 4].filter(i => find(`press-${i}`));
-const press = c.draft || pressFiles.length ? `<section class="band press"><h2>See us in</h2>${(c.draft ? [1, 2, 3, 4] : pressFiles).map(i => `<div>${img(`press-${i}`, 280, 120, 'Press logo')}</div>`).join('')}</section>` : '';
+const strip = `<section class="strip" aria-label="Why choose us"><ul>${c.strip.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
+// Press logos appear only when real press-1 to press-4 files exist
+const press = strip + (pressFiles.length ? `<section class="band press"><h2>See us in</h2>${pressFiles.map(i => `<div>${img(`press-${i}`, 280, 120, 'Press logo')}</div>`).join('')}</section>` : '');
 const point = ([i, t, d]) => `<div class="point"><h3>${ic(i)}${t}</h3><p>${d}</p></div>`;
 
 const home = `<section class="hero">

@@ -36,7 +36,7 @@ export default {
   },
 
   // Short phrases in the green strip under the hero.
-  strip: ['Pay on Delivery', 'Buy 1 Get 1 Free', '5 Cuts in 1 Snip', 'No Cutting Board', 'Easy to Clean', 'Delivery Across Lebanon'],
+  strip: ['Pay on Delivery', '5 Cuts in 1 Snip', 'No Cutting Board', 'Easy to Clean', 'Delivery Across Lebanon'],
 
   // Real figures only. Empty = hidden on the live site.
   rating: '', // e.g. '4.8'

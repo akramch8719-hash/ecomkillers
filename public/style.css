@@ -89,7 +89,7 @@ dialog table{margin:16px 0}dialog tr>*{padding:5px 0;text-align:left}dialog tr>:
 :root{--pad:15px}body{font-size:15px}h1,h2{font-size:29.25px;line-height:36px}
 header .wrap{height:65px;justify-content:space-between}header .logo{width:auto;max-width:180px;text-align:center}header .logo img{width:130px}.menu{display:block}
 nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 15px 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{font-size:16px;padding:9px 10px}
-.hero .desk{display:none}.hero .mob{display:block}.hero .mob img,.hero .mob .slot{max-height:85vh;min-height:560px;object-fit:cover}.hero .slot{place-items:end center;padding:0 0 60px}.hero-text{padding-inline:35px;padding-bottom:12%}
+.hero .desk{display:none}.hero .mob{display:block}.hero .mob img,.hero .mob .slot{max-height:85vh;min-height:560px;object-fit:cover;object-position:bottom}.hero .slot{place-items:end center;padding:0 0 60px}.hero-text{padding-inline:35px;padding-bottom:12%}
 .band{padding-block:18px}.press{flex-wrap:wrap;gap:30px 60px;padding-block:20px 34px}.press h2{width:100%}.press>div{width:117px}
 .iconbar .wrap{grid-template-columns:1fr;gap:24px}.cols{grid-template-columns:1fr;gap:34px}.cols .logo{text-align:center}.cols .logo img{width:270px;margin:auto}footer .wordmark{font-size:32px}
 .pdp{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:10px}.gallery{margin-inline:-5px}.arr{top:calc(50% - 50px)}.thumbs{padding-inline:30px;gap:8px}.thumbs button{border-radius:8px}.info h1{font-size:30px;line-height:37px}.btn.big{font-size:17px;padding-inline:10px}
